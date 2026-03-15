@@ -1,0 +1,24 @@
+import type { Principal } from "@icp-sdk/core/principal";
+export interface Some<T> {
+    __kind__: "Some";
+    value: T;
+}
+export interface None {
+    __kind__: "None";
+}
+export type Option<T> = Some<T> | None;
+export interface Product {
+    id: bigint;
+    createdAt: bigint;
+    productName: string;
+    sellerName: string;
+    imageUrl: string;
+    category: string;
+    price: bigint;
+}
+export interface backendInterface {
+    addProduct(productName: string, price: bigint, sellerName: string, category: string, imageUrl: string, createdAt: bigint): Promise<bigint>;
+    deleteProduct(productId: bigint): Promise<void>;
+    getAllProducts(): Promise<Array<Product>>;
+    getProduct(productId: bigint): Promise<Product>;
+}
